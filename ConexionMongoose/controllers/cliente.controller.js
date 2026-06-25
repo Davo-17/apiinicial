@@ -57,7 +57,6 @@ exports.actualizar = async (req, res) => {
     }
 }
 
-// CORREGIDO: Al terminar de eliminar, te redirige y actualiza la tabla
 exports.eliminar = async (req, res) => {
     try {
         await modeloCliente.findByIdAndDelete(req.params.id);      

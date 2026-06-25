@@ -1,216 +1,152 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
 <head>
-   <%- include('../partials/head'); %>
-
-
+    <%- include('../partials/head'); %>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-
 
 <body class="container">
 
+    <header>
+        <%- include('../partials/header'); %>
+    </header>
 
-   <header>
-       <%- include('../partials/header'); %>
-   </header>
+    <main>
+        <div class="jumbotron mt-4">
+            <h1>Clientes</h1>
+            <table class="table table-striped table-bordered align-middle mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% clientes.forEach(function(cliente) { %>
+                        <tr>
+                            <td><%= cliente.nombre %></td>
+                            <td><%= cliente.email %></td>
+                            <td><%= cliente.telefono %></td>
+                            <td>
+                                <button type="button" class="btn btn-info btn-sm text-white" onclick="abrirModalVer('<%= cliente.nombre %>', '<%= cliente.email %>','<%= cliente.telefono %>')">Ver detalle</button>
+                                <button type="button" class="btn btn-warning btn-sm text-white" onclick="abrirModalEditar('<%= cliente.nombre %>', '<%= cliente.email %>','<%= cliente.telefono %>', '<%= cliente._id %>')">Editar</button>
+                                <form action="/api/v1/clientes/<%= cliente._id %>?_method=DELETE" method="POST" class="d-inline" onsubmit="return confirm('¿Desea eliminar este cliente?');">
+                                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </main>
 
+    <div class="modal fade" id="modalVer" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Detalles del Cliente</h4>
+                    <button type="button" class="btn-close" onclick="cerrarModal('modalVer')"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nombre:</label>
+                        <input type="text" class="form-control" id="nombreV" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label>Email:</label>
+                        <input type="email" class="form-control" id="emailV" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label>Tel:</label>
+                        <input type="text" class="form-control" id="telV" readonly>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" onclick="cerrarModal('modalVer')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-   <main>
-       <div class="jumbotron">
-           <h1>clientes</h1>
-           <table border="2px">
-               <thead>
-                   <th>Nombre</th>
-                   <th>Email</th>
-                   <th>Telefono</th>
-                   <th>Acciones</th>
-               </thead>
-               <tbody>
-                   <% clientes.forEach(function(cliente) { %>
-                       <tr>
-                           <td>
-                               <%=cliente.nombre%>
-                           </td>
-                           <td>
-                               <%=cliente.email%>
-                           </td>
-                           <td>
-                               <%=cliente.telefono%>
-                           </td>
-                           <td>
-                               <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalVer" onclick="modalVer('<%=cliente.nombre%>', '<%= cliente.email%>','<%=cliente.telefono%>')">Ver
-                                   detalle</button>
-                               <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalEditar" onclick="modalEditar('<%=cliente.nombre%>', '<%= cliente.email%>','<%=cliente.telefono%>')">Editar</button>
-                               <button  type="button" class="btn btn-danger">Eliminar</button>
-                           </td>
-                       </tr>
+    <div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Editar Cliente</h4>
+                    <button type="button" class="btn-close" onclick="cerrarModal('modalEditar')"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditar" method="POST">
+                        <div class="mb-3">
+                            <label for="nombreE">Nombre:</label>
+                            <input type="text" class="form-control" id="nombreE" name="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailE">Email:</label>
+                            <input type="email" class="form-control" id="emailE" name="email" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telE">Tel:</label>
+                            <input type="text" class="form-control" id="telE" name="telefono" required>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" onclick="cerrarModal('modalEditar')">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <footer>
+        <%- include('../partials/footer'); %>
+    </footer>
 
-                       <!-- The Modal -->
-                       <div class="modal" id="modalVer">
-                           <div class="modal-dialog modal-dialog-centered">
-                               <div class="modal-content">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script>
+        let instanciaModalVer = null;
+        let instanciaModalEditar = null;
 
-                                   <!-- Modal Header -->
-                                   <div class="modal-header">
-                                       <h4 class="modal-title">Modal Heading</h4>
-                                       <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                   </div>
+        function abrirModalVer(nombre, email, telefono) {
+            document.getElementById('nombreV').value = nombre;
+            document.getElementById('emailV').value = email;
+            document.getElementById('telV').value = telefono;
+            
+            if (!instanciaModalVer) {
+                instanciaModalVer = new bootstrap.Modal(document.getElementById('modalVer'));
+            }
+            instanciaModalVer.show();
+        }
 
+        function abrirModalEditar(nombre, email, telefono, id) {
+            document.getElementById('nombreE').value = nombre;
+            document.getElementById('emailE').value = email;
+            document.getElementById('telE').value = telefono;
+            document.getElementById('formEditar').action = '/api/v1/clientes/' + id + '?_method=PUT';
+            
+            if (!instanciaModalEditar) {
+                instanciaModalEditar = new bootstrap.Modal(document.getElementById('modalEditar'));
+            }
+            instanciaModalEditar.show();
+        }
 
-                                   <!-- Modal body -->
-                                   <div class="modal-body">
-                                       <form action="/api/v1/clientes" method="POST">
-                                           <div class="mb-3 mt-3">
-                                               <label for="nombre">Nombre:</label>
-                                               <input type="text" class="form-control" id="nombreV"
-                                                   placeholder="Ingrese Nombre" name="nombre" readonly>
-                                           </div>
-                                           <div class="mb-3 mt-3">
-                                               <label for="email">Email:</label>
-                                               <input type="email" class="form-control" id="emailV"
-                                                   placeholder="Ingrese email" name="email" readonly >
-                                           </div>
-                                           <div class="mb-3 mt-3">
-                                               <label for="tel">Tel:</label>
-                                               <input type="text" class="form-control" id="telV"
-                                                   placeholder="Ingrese telefono" name="telefono" readonly >
-                                           </div>
-
-
-                                           <div class="form-check mb-3">
-                                               <label class="form-check-label">
-                                                   <input class="form-check-input" type="checkbox" name="remember">
-                                                   Remember me
-                                               </label>
-                                           </div>
-                                           <button type="submit" class="btn btn-primary">Submit</button>
-                                       </form>
-                                   </div>
-
-
-                                   <!-- Modal footer -->
-                                   <div class="modal-footer">
-                                       <button type="button" class="btn btn-danger"
-                                           data-bs-dismiss="modal">Close</button>
-                                   </div>
-
-
-                               </div>
-                           </div>
-                       </div>
-
-
-                       <div class="modal" id="modalEditar">
-                           <div class="modal-dialog modal-dialog-centered">
-                               <div class="modal-content">
-
-
-                                   <!-- Modal Header -->
-                                   <div class="modal-header">
-                                       <h4 class="modal-title">Modal Heading</h4>
-                                       <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                   </div>
-
-
-                                   <!-- Modal body -->
-                                   <div class="modal-body">
-                                       <form action="/api/v1/clientes" method="POST">
-                                           <div class="mb-3 mt-3">
-                                               <label for="nombre">Nombre:</label>
-                                               <input type="text" class="form-control" id="nombreE"
-                                                   placeholder="Ingrese Nombre" name="nombre" >
-                                           </div>
-                                           <div class="mb-3 mt-3">
-                                               <label for="email">Email:</label>
-                                               <input type="email" class="form-control" id="emailE"
-                                                   placeholder="Ingrese email" name="email" readonly >
-                                           </div>
-                                           <div class="mb-3 mt-3">
-                                               <label for="tel">Tel:</label>
-                                               <input type="text" class="form-control" id="telE"
-                                                   placeholder="Ingrese telefono" name="telefono"  >
-                                           </div>
-
-
-                                           <div class="form-check mb-3">
-                                               <label class="form-check-label">
-                                                   <input class="form-check-input" type="checkbox" name="remember">
-                                                   Remember me
-                                               </label>
-                                           </div>
-                                           <button type="submit" class="btn btn-primary">Submit</button>
-                                       </form>
-                                   </div>
-
-
-                                   <!-- Modal footer -->
-                                   <div class="modal-footer">
-                                       <button type="button" class="btn btn-danger"
-                                           data-bs-dismiss="modal">Close</button>
-                                   </div>
-
-
-                               </div>
-                           </div>
-                       </div>
-                     
-                       <% }); %>
-               </tbody>
-
-
-           </table>
-
-
-           <ul>
-
-
-           </ul>
-
-
-
-
-       </div>
-   </main>
-
-
-
-
-
-
-
-
-
-
-   <footer>
-       <%- include('../partials/footer'); %>
-   </footer>
-
-
-   <script>
-   function modalVer(nombre, email, telefono){
-       document.getElementById('modalVer').style.display = 'block';
-       document.getElementById('nombreV').value = nombre;
-       document.getElementById('emailV').value = email;
-       document.getElementById('telV').value = telefono;
-     
-       }
-
-
-       function modalEditar(nombre, email, telefono){
-       document.getElementById('modalEditar').style.display = 'block';
-       document.getElementById('nombreE').value = nombre;
-       document.getElementById('emailE').value = email;
-       document.getElementById('telE').value = telefono;
-     
-       }
-</script>
-
+        function cerrarModal(idModal) {
+            if (idModal === 'modalVer' && instanciaModalVer) {
+                instanciaModalVer.hide();
+            } else if (idModal === 'modalEditar' && instanciaModalEditar) {
+                instanciaModalEditar.hide();
+            }
+        }
+    </script>
 
 </body>
-
 
 </html>
