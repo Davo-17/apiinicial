@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+</head>
+<body>
+
+    <h2>Lista de Productos</h2>
+    
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (productos && productos.length > 0) { %>
+                <% productos.forEach(function(p) { %>
+                    <tr>
+                        <td>
+                            <img src="<%= p.image %>" alt="<%= p.title %>" width="50" height="50">
+                        </td>
+                        <td><%= p.title %></td>
+                        <td>$<%= p.price %></td>
+                        <td><%= p.description %></td>
+                    </tr>
+                <% }); %>
+            <% } else { %>
+                <tr>
+                    <td colspan="4">No hay productos disponibles.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+</body>
+</html>
