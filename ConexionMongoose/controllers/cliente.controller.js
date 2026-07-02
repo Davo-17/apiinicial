@@ -1,14 +1,14 @@
 const modeloCliente = require('../models/cliente.model');
 
 exports.home = (req, res) => {
-    res.render('pages/index', {
+    res.render('pages/landing', {
         palabra: "¡Bienvenido a Top Mascotas!",
         mascotas: [
             { tagline: "El perro más fiel", born: "2021" },
             { tagline: "Un gato muy independiente", born: "2023" }
         ]
     });
-}
+};
 
 exports.formulario = (req, res) => {
     res.render('pages/registrarcliente', { mensaje: "" });
@@ -65,3 +65,9 @@ exports.eliminar = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 }
+
+
+exports.seccionCorreo = (req, res) => {
+    
+    res.render('pages/contacto'); 
+};

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - Top Mascotas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            background: #ffffff;
+            max-width: 950px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* Contenedor dividido en dos columnas */
+        .forms-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            divide-x: 1px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .forms-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .form-section:first-child {
+                border-bottom: 2px solid #eee;
+            }
+        }
+
+        .form-section {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Línea divisoria interna para pantallas grandes */
+        .form-section:first-child {
+            border-right: 1px solid #eee;
+        }
+
+        .form-section h2 {
+            font-size: 18px;
+            color: #2E7D32;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 6px;
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            margin-top: auto; /* Empuja el botón al fondo si una columna es más alta */
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="header">
+            <h1>🐾 Panel de Gestión - Top Mascotas</h1>
+            <p>Administra la base de datos de clientes y comunícate con el equipo desde un solo lugar.</p>
+        </div>
+
+        <div class="forms-wrapper">
+            
+            <!-- FORMULARIO 1: REGISTRO DE CLIENTES (Ajustado a tu estructura original) -->
+            <form class="form-section" action="/api/v1/clientes" method="POST">
+                <h2>Registrar Nuevo Cliente</h2>
+                
+                <div class="form-group">
+                    <label for="reg_nombre">Nombre Completo</label>
+                    <input 
+                        type="text" 
+                        id="reg_nombre" 
+                        name="nombre" 
+                        placeholder="Nombre del propietario" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_correo">Correo del Cliente</label>
+                    <input 
+                        type="email" 
+                        id="reg_correo" 
+                        name="correo" 
+                        placeholder="cliente@correo.com" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reg_mascota">Nombre de la Mascota</label>
+                    <input 
+                        type="text" 
+                        id="reg_mascota" 
+                        name="mascota" 
+                        placeholder="Ej. Firulais, Whiskers" 
+                        required
+                    >
+                </div>
+
+                <button type="submit">Guardar Cliente en Base de Datos</button>
+            </form>
+
+            <!-- FORMULARIO 2: ENVÍO DE EMAIL (Integrado perfectamente en paralelo) -->
+            <form class="form-section" action="/api/v1/enviar" method="POST">
+                <h2>Buzón de Mensajes / Soporte</h2>
+                
+                <div class="form-group">
+                    <label for="email">Tu Correo Electrónico</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="ejemplo@correo.com" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="asunto">Asunto del Mensaje</label>
+                    <input 
+                        type="text" 
+                        id="asunto" 
+                        name="asunto" 
+                        placeholder="¿De qué trata tu mensaje?" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="comentarios">Comentarios / Sugerencias</label>
+                    <textarea 
+                        id="comentarios" 
+                        name="comentarios" 
+                        placeholder="Escribe detalladamente tu consulta..." 
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit">Enviar Correo Electrónico</button>
+            </form>
+
+        </div>
+
+        <div class="footer-text">
+            © 2026 Top Mascotas. Todos los derechos reservados.
+        </div>
+    </div>
+
+</body>
+</html>
